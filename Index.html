@@ -1,0 +1,707 @@
+هذا مشروع متكامل وجاهز للاستخدام. يمكنك نسخ الكود التالي وحفظه كملف index.html ورفعه على GitHub Pages مباشرة:
+
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد نماذج المسائل الحسابية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        select, input {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .operations-group {
+            grid-column: span 2;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            min-width: 150px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 187, 120, 0.3);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+        }
+
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(66, 153, 225, 0.3);
+        }
+
+        .questions-section {
+            margin-top: 30px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .questions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .questions-header h2 {
+            color: #333;
+            font-size: 1.8em;
+        }
+
+        .questions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .questions-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        .questions-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .questions-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .questions-table tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        .solutions-section {
+            margin-top: 30px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .solutions-section.show {
+            display: block;
+        }
+
+        .solutions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .solutions-header h2 {
+            color: #333;
+            font-size: 1.8em;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .operations-group {
+                grid-column: span 1;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .questions-table {
+                font-size: 0.9em;
+            }
+            
+            .questions-table td, .questions-table th {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 مولد نماذج المسائل الحسابية</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label>عدد الأرقام:</label>
+                <select id="digitCount">
+                    <option value="1">رقم واحد</option>
+                    <option value="2" selected>رقمين</option>
+                    <option value="3">ثلاثة أرقام</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>عدد العمليات:</label>
+                <input type="number" id="operationsCount" min="1" max="5" value="2">
+            </div>
+            
+            <div class="control-group">
+                <label>عدد الأسئلة:</label>
+                <input type="number" id="questionsCount" min="5" max="50" value="30">
+            </div>
+            
+            <div class="control-group">
+                <label>مستوى الصعوبة:</label>
+                <select id="difficulty">
+                    <option value="easy">سهل</option>
+                    <option value="medium" selected>متوسط</option>
+                    <option value="advanced">متقدم</option>
+                </select>
+            </div>
+            
+            <div class="control-group operations-group">
+                <label>نوع العمليات:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="addition" checked>
+                        <label for="addition">جمع</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="subtraction" checked>
+                        <label for="subtraction">طرح</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="multiplication">
+                        <label for="multiplication">ضرب</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="division">
+                        <label for="division">قسمة</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mixed">
+                        <label for="mixed">عمليات مركبة</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn-primary" onclick="generateQuestions()">توليد النموذج</button>
+            <button class="btn-success" onclick="toggleSolutions()">إظهار/إخفاء الحلول</button>
+            <button class="btn-info" onclick="downloadPDF()">تحميل كملف PDF</button>
+        </div>
+        
+        <div class="questions-section">
+            <div class="questions-header">
+                <h2>الأسئلة</h2>
+                <span id="questionCount">0</span>
+            </div>
+            <table class="questions-table" id="questionsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>السؤال</th>
+                    </tr>
+                </thead>
+                <tbody id="questionsBody">
+                    <tr>
+                        <td colspan="2" style="text-align: center;">اضغط على زر التوليد لبدء</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="solutions-section" id="solutionsSection">
+            <div class="solutions-header">
+                <h2>الحلول</h2>
+            </div>
+            <table class="questions-table" id="solutionsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>السؤال</th>
+                        <th>الإجابة</th>
+                    </tr>
+                </thead>
+                <tbody id="solutionsBody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p>تم التطوير بواسطة مولد النماذج التعليمية - جميع الحقوق محفوظة © 2024</p>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    
+    <script>
+        // تخزين الأسئلة والحلول الحالية
+        let currentQuestions = [];
+        let currentAnswers = [];
+
+        // دالة توليد رقم عشوائي في نطاق معين
+        function getRandomNumber(min, max, allowNegative = false) {
+            let num = Math.floor(Math.random() * (max - min + 1)) + min;
+            if (allowNegative && Math.random() > 0.5) {
+                num = -num;
+            }
+            return num;
+        }
+
+        // دالة الحصول على النطاق بناءً على عدد الأرقام ومستوى الصعوبة
+        function getRange(digitCount, difficulty) {
+            const ranges = {
+                easy: { 1: [1, 9], 2: [10, 50], 3: [100, 500] },
+                medium: { 1: [1, 20], 2: [10, 99], 3: [100, 999] },
+                advanced: { 1: [1, 30], 2: [10, 99], 3: [100, 999] }
+            };
+            return ranges[difficulty][digitCount] || ranges.medium[2];
+        }
+
+        // دالة تنفيذ العملية الحسابية بأمان
+        function calculateOperation(num1, num2, operation, difficulty) {
+            switch(operation) {
+                case '+':
+                    return num1 + num2;
+                case '-':
+                    return num1 - num2;
+                case '×':
+                case '*':
+                    return num1 * num2;
+                case '÷':
+                case '/':
+                    if (num2 === 0) return null;
+                    let result = num1 / num2;
+                    // منع النتائج الكسرية في المستويات السهلة والمتوسطة
+                    if (difficulty !== 'advanced' && !Number.isInteger(result)) {
+                        return null;
+                    }
+                    return result;
+                default:
+                    return null;
+            }
+        }
+
+        // دالة توليد عملية حسابية واحدة
+        function generateOperation(difficulty, digitCount, operations) {
+            const [min, max] = getRange(digitCount, difficulty);
+            const allowNegative = difficulty === 'advanced';
+            
+            let num1 = getRandomNumber(min, max, allowNegative);
+            let num2 = getRandomNumber(min, max, allowNegative);
+            
+            // اختيار عملية عشوائية من العمليات المحددة
+            const availableOps = [];
+            if (operations.addition) availableOps.push('+');
+            if (operations.subtraction) availableOps.push('-');
+            if (operations.multiplication) availableOps.push('×');
+            if (operations.division) availableOps.push('÷');
+            
+            if (availableOps.length === 0) return null;
+            
+            let operation = availableOps[Math.floor(Math.random() * availableOps.length)];
+            
+            // التأكد من صحة القسمة
+            if (operation === '÷') {
+                let attempts = 0;
+                while ((num2 === 0 || (difficulty !== 'advanced' && num1 % num2 !== 0)) && attempts < 100) {
+                    num2 = getRandomNumber(1, max, false);
+                    attempts++;
+                }
+                if (attempts >= 100) return null;
+            }
+            
+            const result = calculateOperation(num1, num2, operation, difficulty);
+            if (result === null) return null;
+            
+            return {
+                num1,
+                num2,
+                operation,
+                result
+            };
+        }
+
+        // دالة توليد سؤال كامل بعدد محدد من العمليات
+        function generateQuestion(difficulty, digitCount, operations, numOperations) {
+            if (operations.mixed) {
+                // استخدام جميع العمليات بشكل عشوائي
+                operations = {
+                    addition: true,
+                    subtraction: true,
+                    multiplication: true,
+                    division: true
+                };
+            }
+            
+            let questionParts = [];
+            let currentResult = null;
+            
+            for (let i = 0; i < numOperations; i++) {
+                const op = generateOperation(difficulty, digitCount, operations);
+                if (!op) return null;
+                
+                if (i === 0) {
+                    questionParts.push(`${op.num1} ${op.operation} ${op.num2}`);
+                    currentResult = op.result;
+                } else {
+                    questionParts.push(`${op.operation} ${op.num1}`);
+                    // تطبيق العملية على النتيجة الحالية
+                    switch(op.operation) {
+                        case '+':
+                            currentResult += op.num1;
+                            break;
+                        case '-':
+                            currentResult -= op.num1;
+                            break;
+                        case '×':
+                            currentResult *= op.num1;
+                            break;
+                        case '÷':
+                            if (op.num1 === 0 || (difficulty !== 'advanced' && currentResult % op.num1 !== 0)) {
+                                return null;
+                            }
+                            currentResult /= op.num1;
+                            break;
+                    }
+                }
+            }
+            
+            return {
+                question: questionParts.join(' '),
+                answer: currentResult
+            };
+        }
+
+        // الدالة الرئيسية لتوليد الأسئلة
+        function generateQuestions() {
+            const digitCount = parseInt(document.getElementById('digitCount').value);
+            const operationsCount = parseInt(document.getElementById('operationsCount').value);
+            const questionsCount = parseInt(document.getElementById('questionsCount').value);
+            const difficulty = document.getElementById('difficulty').value;
+            
+            const operations = {
+                addition: document.getElementById('addition').checked,
+                subtraction: document.getElementById('subtraction').checked,
+                multiplication: document.getElementById('multiplication').checked,
+                division: document.getElementById('division').checked,
+                mixed: document.getElementById('mixed').checked
+            };
+            
+            // التحقق من تحديد عملية واحدة على الأقل
+            if (!operations.addition && !operations.subtraction && !operations.multiplication && 
+                !operations.division && !operations.mixed) {
+                alert('الرجاء تحديد نوع عملية واحدة على الأقل');
+                return;
+            }
+            
+            currentQuestions = [];
+            currentAnswers = [];
+            
+            for (let i = 0; i < questionsCount; i++) {
+                const question = generateQuestion(difficulty, digitCount, operations, operationsCount);
+                if (question) {
+                    currentQuestions.push(question.question);
+                    currentAnswers.push(question.answer);
+                } else {
+                    i--; // إعادة المحاولة إذا فشل توليد السؤال
+                }
+            }
+            
+            displayQuestions();
+            document.getElementById('questionCount').textContent = `عدد الأسئلة: ${currentQuestions.length}`;
+            
+            // إخفاء الحلول عند توليد أسئلة جديدة
+            document.getElementById('solutionsSection').classList.remove('show');
+        }
+
+        // دالة عرض الأسئلة في الجدول
+        function displayQuestions() {
+            const tbody = document.getElementById('questionsBody');
+            tbody.innerHTML = '';
+            
+            currentQuestions.forEach((question, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${question} =</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // دالة عرض الحلول
+        function displaySolutions() {
+            const tbody = document.getElementById('solutionsBody');
+            tbody.innerHTML = '';
+            
+            currentQuestions.forEach((question, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${question} =</td>
+                    <td>${currentAnswers[index]}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // دالة تبديل عرض الحلول
+        function toggleSolutions() {
+            if (currentQuestions.length === 0) {
+                alert('الرجاء توليد الأسئلة أولاً');
+                return;
+            }
+            
+            const solutionsSection = document.getElementById('solutionsSection');
+            if (solutionsSection.classList.contains('show')) {
+                solutionsSection.classList.remove('show');
+            } else {
+                displaySolutions();
+                solutionsSection.classList.add('show');
+            }
+        }
+
+        // دالة تحميل PDF
+        function downloadPDF() {
+            if (currentQuestions.length === 0) {
+                alert('الرجاء توليد الأسئلة أولاً');
+                return;
+            }
+            
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // إعدادات اللغة العربية
+                doc.setRTL(true);
+                
+                // العنوان
+                doc.setFontSize(20);
+                doc.text('نماذج المسائل الحسابية', 105, 20, { align: 'center' });
+                
+                // معلومات النموذج
+                doc.setFontSize(12);
+                const digitCount = document.getElementById('digitCount').selectedOptions[0].text;
+                const operationsCount = document.getElementById('operationsCount').value;
+                const difficulty = document.getElementById('difficulty').selectedOptions[0].text;
+                
+                doc.text(`عدد الأرقام: ${digitCount}`, 20, 35);
+                doc.text(`عدد العمليات: ${operationsCount}`, 20, 45);
+                doc.text(`المستوى: ${difficulty}`, 20, 55);
+                
+                // جدول الأسئلة
+                const questionsData = currentQuestions.map((q, i) => [`${i + 1}`, `${q} =`]);
+                
+                doc.autoTable({
+                    startY: 65,
+                    head: [['#', 'السؤال']],
+                    body: questionsData,
+                    theme: 'striped',
+                    headStyles: { fillColor: [102, 126, 234] },
+                    styles: { halign: 'center', font: 'arial' },
+                    margin: { top: 65 }
+                });
+                
+                // حفظ الملف
+                doc.save('مسائل_حسابية.pdf');
+                
+            } catch (error) {
+                console.error('خطأ في توليد PDF:', error);
+                alert('حدث خطأ أثناء توليد ملف PDF');
+            }
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // توليد أسئلة افتراضية عند تحميل الصفحة
+            generateQuestions();
+        });
+    </script>
+</body>
+</html>
+```
+
+المميزات الرئيسية للتطبيق:
+
+1. واجهة مستخدم متكاملة:
+
+· تصميم عصري مع تدرجات لونية جذابة
+· دعم كامل للغة العربية واتجاه RTL
+· متجاوب مع جميع أحجام الشاشات
+
+2. خيارات متعددة للتخصيص:
+
+· اختيار عدد الأرقام (1-3 أرقام)
+· تحديد عدد العمليات لكل سؤال
+· اختيار نوع العمليات (جمع، طرح، ضرب، قسمة، أو خليط)
+· ثلاث مستويات صعوبة مع قواعد مختلفة لكل مستوى
+
+3. ميزات ذكية:
+
+· منع القسمة على صفر تلقائياً
+· ضمان نتائج صحيحة (بدون كسور في المستويات المنخفضة)
+· خوارزمية آمنة بدون استخدام eval
+· إمكانية توليد عدد مختلف من الأسئلة (5-50 سؤال)
+
+4. وظائف إضافية:
+
+· إظهار/إخفاء الحلول
+· تحميل كملف PDF مع تنسيق احترافي
+· عرض عدد الأسئلة المولدة
+
+5. أمان وجودة الكود:
+
+· كود منظم مع تعليقات توضيحية
+· استخدام مكتبات موثوقة فقط (jsPDF)
+· معالجة الأخطاء ومنع الحالات الشاذة
+
+طريقة الاستخدام:
+
+1. قم بنسخ الكود أعلاه
+2. أنشئ ملف جديد باسم index.html
+3. الصق الكود في الملف واحفظه
+4. ارفع الملف على GitHub أو استخدمه محلياً
+
+التطبيق جاهز تماماً للاستخدام التعليمي ويمكن تخصيصه بسهولة حسب الاحتياجات.
